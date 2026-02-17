@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Momen Bucin Kita 💖</title>
+
+<style>
+body{
+  margin:0;
+  font-family:cursive;
+  background:#d9d2c5;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* halaman pembuka */
+.opening{
+  text-align:center;
+  animation: fadeIn 1s ease;
+  padding:20px;
+}
+
+/* foto 3:4 responsif */
+.opening img{
+  width:70vw;
+  max-width:240px;
+  aspect-ratio:3/4;
+  object-fit:cover;
+  border-radius:14px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.3);
+  margin-bottom:20px;
+  animation: float 4s ease-in-out infinite;
+}
+
+/* tombol */
+button{
+  padding:14px 35px;
+  border:none;
+  border-radius:12px;
+  background:#ff4d6d;
+  color:white;
+  font-size:18px;
+  cursor:pointer;
+  transition:0.3s;
+  box-shadow:0 6px 15px rgba(0,0,0,0.2);
+}
+
+button:hover{
+  transform:scale(1.07);
+  background:#e63950;
+}
+
+/* scrapbook */
+.board{
+  display:none;
+  gap:40px;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:wrap;
+  padding:20px;
+}
+
+/* foto polaroid */
+.photo{
+  background:white;
+  padding:10px 10px 25px;
+  box-shadow:0 15px 25px rgba(0,0,0,0.3);
+  text-align:center;
+  width:200px;
+  position:relative;
+  opacity:0;
+  transform: translateY(80px) scale(0.8);
+  animation: showUp 1s forwards;
+}
+
+.photo:nth-child(1){ animation-delay:.3s; }
+.photo:nth-child(2){ animation-delay:.8s; }
+.photo:nth-child(3){ animation-delay:1.3s; }
+
+.photo img{
+  width:100%;
+  border-radius:4px;
+}
+
+.photo p{
+  margin-top:8px;
+  font-size:14px;
+}
+
+/* efek miring */
+.rotate1 { transform: rotate(-6deg); }
+.rotate2 { transform: rotate(5deg); }
+.rotate3 { transform: rotate(-3deg); }
+
+/* selotip */
+.photo::before{
+  content:"";
+  width:60px;
+  height:18px;
+  background:rgba(255,255,255,0.7);
+  position:absolute;
+  top:-10px;
+  left:65px;
+  transform:rotate(-10deg);
+  border-radius:3px;
+}
+
+/* animasi */
+@keyframes showUp{
+  to{
+    opacity:1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes float{
+  0%{ transform: translateY(0); }
+  50%{ transform: translateY(-8px); }
+  100%{ transform: translateY(0); }
+}
+
+@keyframes fadeIn{
+  from{opacity:0}
+  to{opacity:1}
+}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+
+  body{
+    align-items:flex-start;
+  }
+
+  .opening img{
+    width:80vw;
+  }
+
+  button{
+    font-size:16px;
+    padding:12px 25px;
+  }
+
+  .photo{
+    width:80vw;
+    max-width:260px;
+  }
+
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" preload="auto">
+  <source src="ssstik.io_1771315173396.mp3" type="audio/mp3">
+</audio>
+
+<!-- HALAMAN AWAL -->
+<div class="opening" id="opening">
+  <img src="judul.jpeg">
+  <br>
+  <button onclick="enterSite()">Di Klik Yaaa dedeee ❤️</button>
+</div>
+
+<!-- SCRAPBOOK -->
+<div class="board" id="board">
+
+  <div class="photo rotate1">
+    <img src="1.jpeg">
+    <p>Ini foto gemasss menurut akuu 💖</p>
+  </div>
+
+  <div class="photo rotate2">
+    <img src="2.jpeg">
+    <p>Senyum dedee favoritku 😊</p>
+  </div>
+
+  <div class="photo rotate3">
+    <img src="3.jpeg">
+    <p>Moment terbaik bagi akuuu 📸</p>
+  </div>
+
+</div>
+
+<script>
+function enterSite(){
+  document.getElementById("opening").style.display="none";
+  document.getElementById("board").style.display="flex";
+
+  const music = document.getElementById("bgMusic");
+  music.play().catch(() => {
+    console.log("Autoplay diblokir browser");
+  });
+}
+</script>
+
+</body>
+</html>
